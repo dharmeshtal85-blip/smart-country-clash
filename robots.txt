@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dharmeshtal85-blip.github.io/smart-country-clash/sitemap.xml

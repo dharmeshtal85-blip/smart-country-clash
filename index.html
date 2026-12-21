@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Smart Country Clash — Which country is smartest?</title>
 <meta name="description" content="Five questions against a stranger. Every answer counts for your country.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dharmeshtal85-blip.github.io/smart-country-clash/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smart Country Clash — Which country is smartest?">
+<meta property="og:description" content="Five questions against a stranger. Every answer counts for your country.">
+<meta property="og:url" content="https://dharmeshtal85-blip.github.io/smart-country-clash/">
+<meta property="og:image" content="https://dharmeshtal85-blip.github.io/smart-country-clash/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -20,8 +30,8 @@ main{max-width:560px;margin:0 auto;padding:20px 20px 48px}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:4px 0 24px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.01em}
-.mark{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#141414;display:grid;place-items:center;font-weight:700;font-size:15px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.mark{width:40px;height:40px;border-radius:10px;object-fit:cover;display:block}.top-right{display:flex;align-items:center;gap:10px}.lang-sel{background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;max-width:150px}.rank-list{max-height:420px;overflow:auto;padding-right:4px}
 .season{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
 h1{font-size:40px;line-height:1.04;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
 .sub{color:var(--secondary);font-size:16px;line-height:1.5;margin:0 0 24px;max-width:44ch}
@@ -85,51 +95,51 @@ h2.q{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 16px;letter-spac
 .row.me .country{color:var(--accent)}
 .pts{font-family:"IBM Plex Mono",monospace;font-size:14px;font-variant-numeric:tabular-nums}
 .foot{color:var(--muted);font-size:13px;line-height:1.5;margin-top:24px}
-@media (max-width:420px){h1{font-size:34px}.fighter .flag{font-size:44px}}
+@media (max-width:520px){.season{display:none}.lang-sel{max-width:110px}}@media (max-width:420px){h1{font-size:34px}.fighter .flag{font-size:44px}}
 </style>
 </head>
 <body>
 <main>
   <header class="top">
-    <div class="logo"><span class="mark">S</span>Smart Country Clash</div>
-    <div class="season">Season · Dec</div>
+    <div class="logo"><img class="mark" src="logo.png" alt="Smart Country Clash logo" width="40" height="40">Smart Country Clash</div>
+    <div class="top-right"><select class="lang-sel" id="langSel" aria-label="Language"></select><div class="season" data-i18n="season">Season · Dec</div></div>
   </header>
 
-  <h1>Which country is smartest?</h1>
-  <p class="sub">Five questions against a stranger somewhere in the world, live. Every answer counts for your country</p>
+  <h1 data-i18n="title">Which country is smartest?</h1>
+  <p class="sub" data-i18n="sub">Five questions against a stranger somewhere in the world, live. Every answer counts for your country</p>
 
   <section class="arena" aria-label="Match">
     <div class="arena-top">
-      <span class="arena-label" id="arenaLabel">Next match</span>
+      <span class="arena-label" id="arenaLabel" data-i18n="next">Next match</span>
       <span class="pips" id="pips"><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>
     </div>
     <div class="versus">
       <div class="fighter">
         <span class="flag" id="myFlag" aria-hidden="true">🇮🇳</span>
         <div class="name" id="myName">India</div>
-        <div class="meta">You</div>
+        <div class="meta" data-i18n="you">You</div>
         <div class="score" id="myScore">0</div>
       </div>
       <div class="vs">VS</div>
       <div class="fighter">
         <span class="mystery" id="oppFlag" aria-hidden="true">?</span>
-        <div class="name" id="oppName">Stranger</div>
-        <div class="meta" id="oppMeta">Somewhere in the world</div>
+        <div class="name" id="oppName" data-i18n="stranger">Stranger</div>
+        <div class="meta" id="oppMeta" data-i18n="somewhere">Somewhere in the world</div>
         <div class="score" id="oppScore">–</div>
       </div>
     </div>
-    <p class="playing-for">You are playing for
+    <p class="playing-for"><span data-i18n="playingFor">You are playing for</span>
       <select id="countrySel" aria-label="Your country"></select>
     </p>
   </section>
 
   <div class="actions">
-    <button class="btn" id="playBtn" onclick="playStranger()">Play a stranger</button>
-    <button class="btn secondary" id="friendBtn" onclick="playFriend()">Play a friend</button>
-    <button class="btn secondary" onclick="share()">Share with friends</button>
+    <button class="btn" id="playBtn" onclick="playStranger()" data-i18n="playStranger">Play a stranger</button>
+    <button class="btn secondary" id="friendBtn" onclick="playFriend()" data-i18n="playFriend">Play a friend</button>
+    <button class="btn secondary" onclick="share()" data-i18n="shareFriends">Share with friends</button>
   </div>
   <p class="status" id="status"></p>
-  <button class="solo-link" id="soloBtn" onclick="startSolo()">No stranger yet? Practice solo</button>
+  <button class="solo-link" id="soloBtn" onclick="startSolo()" data-i18n="practice">No stranger yet? Practice solo</button>
 
   <section id="game" class="card hide">
     <div class="prog-row"><span class="prog" id="prog"></span><span class="timer" id="timer"></span><span class="streak" id="streak"></span></div>
@@ -140,18 +150,58 @@ h2.q{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 16px;letter-spac
   <section id="result" class="card hide">
     <p class="result-score" id="score"></p>
     <p class="result-note" id="resultNote"></p>
-    <button class="btn" onclick="share()">Share your score</button>
+    <button class="btn" onclick="share()" data-i18n="shareScore">Share your score</button>
   </section>
 
   <section class="card">
-    <div class="rank-head"><h2>Country ranking</h2><span>Points</span></div>
-    <div id="rank"></div>
+    <div class="rank-head"><h2 data-i18n="ranking">Country ranking</h2><span data-i18n="points">Points</span></div>
+    <div id="rank" class="rank-list"></div>
   </section>
 
-  <p class="foot">A game for fun, not a measure of a country. Rankings move as people play</p>
+  <p class="foot" data-i18n="foot">A game for fun, not a measure of a country. Rankings move as people play</p>
 </main>
 <script>
-const COUNTRIES={IN:["India","🇮🇳"],US:["USA","🇺🇸"],GB:["United Kingdom","🇬🇧"],CH:["Switzerland","🇨🇭"],JP:["Japan","🇯🇵"],BR:["Brazil","🇧🇷"],PK:["Pakistan","🇵🇰"],BD:["Bangladesh","🇧🇩"],NP:["Nepal","🇳🇵"],LK:["Sri Lanka","🇱🇰"],AE:["UAE","🇦🇪"],SA:["Saudi Arabia","🇸🇦"],ID:["Indonesia","🇮🇩"],PH:["Philippines","🇵🇭"],NG:["Nigeria","🇳🇬"],EG:["Egypt","🇪🇬"],TR:["Turkey","🇹🇷"],DE:["Germany","🇩🇪"],FR:["France","🇫🇷"],ES:["Spain","🇪🇸"],IT:["Italy","🇮🇹"],CA:["Canada","🇨🇦"],AU:["Australia","🇦🇺"],KR:["South Korea","🇰🇷"],CN:["China","🇨🇳"],MX:["Mexico","🇲🇽"],AR:["Argentina","🇦🇷"],ZA:["South Africa","🇿🇦"],KE:["Kenya","🇰🇪"],PL:["Poland","🇵🇱"]};
+const COUNTRY_CODES="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
+const flagOf=c=>String.fromCodePoint(...[...c].map(ch=>127397+ch.charCodeAt(0)));
+let regionNames; try{regionNames=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+const COUNTRIES=Object.fromEntries(COUNTRY_CODES.map(c=>[c,[(regionNames&&regionNames.of(c))||c,flagOf(c)]]));
+COUNTRIES.US[0]="USA"; COUNTRIES.GB[0]="United Kingdom"; COUNTRIES.KR[0]="South Korea"; COUNTRIES.RU[0]="Russia"; COUNTRIES.VN[0]="Vietnam"; COUNTRIES.IR[0]="Iran"; COUNTRIES.SY[0]="Syria"; COUNTRIES.LA[0]="Laos"; COUNTRIES.BO[0]="Bolivia"; COUNTRIES.VE[0]="Venezuela"; COUNTRIES.MD[0]="Moldova"; COUNTRIES.TZ[0]="Tanzania"; COUNTRIES.BN[0]="Brunei"; COUNTRIES.PS[0]="Palestine"; COUNTRIES.VA[0]="Vatican City"; COUNTRIES.FM[0]="Micronesia"; COUNTRIES.SH[0]="Saint Helena";
+
+const LANGS=[["en","English"],["hi","हिन्दी"],["ur","اردو"],["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],["gu","ગુજરાતી"],["pa","ਪੰਜਾਬੀ"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["or","ଓଡ଼ିଆ"],["as","অসমীয়া"],["ne","नेपाली"],["si","සිංහල"],["es","Español"],["pt","Português"],["fr","Français"],["de","Deutsch"],["it","Italiano"],["nl","Nederlands"],["ru","Русский"],["uk","Українська"],["pl","Polski"],["tr","Türkçe"],["ar","العربية"],["fa","فارسی"],["ps","پښتو"],["zh","中文"],["ja","日本語"],["ko","한국어"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["th","ไทย"],["vi","Tiếng Việt"],["fil","Filipino"],["sw","Kiswahili"],["ha","Hausa"],["yo","Yorùbá"],["ig","Igbo"],["am","አማርኛ"],["so","Soomaali"],["sv","Svenska"],["no","Norsk"],["da","Dansk"],["fi","Suomi"],["el","Ελληνικά"],["cs","Čeština"],["sk","Slovenčina"],["hu","Magyar"],["ro","Română"],["bg","Български"],["sr","Српски"],["hr","Hrvatski"],["he","עברית"],["my","မြန်မာ"],["km","ខ្មែរ"],["lo","ລາວ"],["ka","ქართული"],["az","Azərbaycan"],["kk","Қазақша"],["uz","O‘zbek"],["mn","Монгол"]];
+const I18N={
+en:{season:"Season · Dec",title:"Which country is smartest?",sub:"Five questions against a stranger somewhere in the world, live. Every answer counts for your country",next:"Next match",you:"You",stranger:"Stranger",somewhere:"Somewhere in the world",playingFor:"You are playing for",playStranger:"Play a stranger",playFriend:"Play a friend",shareFriends:"Share with friends",practice:"No stranger yet? Practice solo",shareScore:"Share your score",ranking:"Country ranking",points:"Points",foot:"A game for fun, not a measure of a country. Rankings move as people play"},
+hi:{season:"सीज़न · दिसंबर",title:"कौन सा देश सबसे स्मार्ट है?",sub:"दुनिया में किसी अजनबी के साथ लाइव 5 सवाल। हर जवाब तुम्हारे देश के लिए गिना जाएगा",next:"अगला मैच",you:"तुम",stranger:"अजनबी",somewhere:"दुनिया में कहीं",playingFor:"तुम खेल रहे हो",playStranger:"अजनबी से खेलो",playFriend:"दोस्त से खेलो",shareFriends:"दोस्तों के साथ शेयर करो",practice:"अजनबी नहीं मिला? अकेले प्रैक्टिस करो",shareScore:"अपना स्कोर शेयर करो",ranking:"देशों की रैंकिंग",points:"पॉइंट्स",foot:"यह मज़े के लिए खेल है, किसी देश की माप नहीं। लोग खेलते हैं तो रैंकिंग बदलती है"},
+ur:{title:"کون سا ملک سب سے ذہین ہے؟",playStranger:"اجنبی سے کھیلیں",playFriend:"دوست سے کھیلیں",ranking:"ملکوں کی درجہ بندی",points:"پوائنٹس",you:"آپ",stranger:"اجنبی"},
+bn:{title:"কোন দেশ সবচেয়ে স্মার্ট?",playStranger:"অপরিচিতের সঙ্গে খেলুন",playFriend:"বন্ধুর সঙ্গে খেলুন",ranking:"দেশের র‍্যাঙ্কিং",points:"পয়েন্ট",you:"আপনি",stranger:"অপরিচিত"},
+ta:{title:"எந்த நாடு மிகவும் புத்திசாலி?",playStranger:"அந்நியருடன் விளையாடு",playFriend:"நண்பருடன் விளையாடு",ranking:"நாடுகளின் தரவரிசை",points:"புள்ளிகள்",you:"நீங்கள்",stranger:"அந்நியர்"},
+te:{title:"ఏ దేశం అత్యంత తెలివైనది?",playStranger:"అపరిచితుడితో ఆడండి",playFriend:"స్నేహితుడితో ఆడండి",ranking:"దేశాల ర్యాంకింగ్",points:"పాయింట్లు",you:"మీరు",stranger:"అపరిచితుడు"},
+mr:{title:"कोणता देश सर्वात हुशार आहे?",playStranger:"अनोळखी व्यक्तीशी खेळा",playFriend:"मित्राशी खेळा",ranking:"देशांची क्रमवारी",points:"गुण",you:"तुम्ही",stranger:"अनोळखी"},
+gu:{title:"કયો દેશ સૌથી હોશિયાર છે?",playStranger:"અજાણ્યા સાથે રમો",playFriend:"મિત્ર સાથે રમો",ranking:"દેશોનું રેન્કિંગ",points:"પોઇન્ટ",you:"તમે",stranger:"અજાણ્યો"},
+pa:{title:"ਕਿਹੜਾ ਦੇਸ਼ ਸਭ ਤੋਂ ਸਮਾਰਟ ਹੈ?",playStranger:"ਅਜਨਬੀ ਨਾਲ ਖੇਡੋ",playFriend:"ਦੋਸਤ ਨਾਲ ਖੇਡੋ",ranking:"ਦੇਸ਼ਾਂ ਦੀ ਰੈਂਕਿੰਗ",points:"ਪੁਆਇੰਟ",you:"ਤੁਸੀਂ",stranger:"ਅਜਨਬੀ"},
+es:{title:"¿Qué país es el más inteligente?",sub:"Cinco preguntas contra un desconocido en algún lugar del mundo, en vivo. Cada respuesta cuenta para tu país",next:"Próximo partido",you:"Tú",stranger:"Desconocido",somewhere:"En algún lugar del mundo",playingFor:"Juegas por",playStranger:"Jugar contra un desconocido",playFriend:"Jugar con un amigo",shareFriends:"Compartir con amigos",practice:"¿Sin desconocido? Practica solo",shareScore:"Comparte tu puntuación",ranking:"Clasificación de países",points:"Puntos",foot:"Un juego por diversión, no una medida de un país"},
+pt:{title:"Qual país é o mais inteligente?",playStranger:"Jogar contra um estranho",playFriend:"Jogar com um amigo",ranking:"Ranking de países",points:"Pontos",you:"Você",stranger:"Estranho"},
+fr:{title:"Quel pays est le plus intelligent ?",sub:"Cinq questions contre un inconnu quelque part dans le monde, en direct. Chaque réponse compte pour ton pays",next:"Prochain match",you:"Toi",stranger:"Inconnu",somewhere:"Quelque part dans le monde",playingFor:"Tu joues pour",playStranger:"Jouer contre un inconnu",playFriend:"Jouer avec un ami",shareFriends:"Partager avec des amis",practice:"Pas d'inconnu ? Entraîne-toi seul",shareScore:"Partage ton score",ranking:"Classement des pays",points:"Points"},
+de:{title:"Welches Land ist am klügsten?",sub:"Fünf Fragen gegen einen Fremden irgendwo auf der Welt, live. Jede Antwort zählt für dein Land",next:"Nächstes Spiel",you:"Du",stranger:"Fremder",somewhere:"Irgendwo auf der Welt",playingFor:"Du spielst für",playStranger:"Gegen einen Fremden spielen",playFriend:"Mit einem Freund spielen",shareFriends:"Mit Freunden teilen",practice:"Kein Fremder? Allein üben",shareScore:"Ergebnis teilen",ranking:"Länderrangliste",points:"Punkte"},
+it:{title:"Qual è il paese più intelligente?",playStranger:"Gioca contro uno sconosciuto",playFriend:"Gioca con un amico",ranking:"Classifica dei paesi",points:"Punti",you:"Tu",stranger:"Sconosciuto"},
+ru:{title:"Какая страна самая умная?",sub:"Пять вопросов против незнакомца где-то в мире, в прямом эфире. Каждый ответ считается для твоей страны",next:"Следующий матч",you:"Ты",stranger:"Незнакомец",somewhere:"Где-то в мире",playingFor:"Ты играешь за",playStranger:"Играть с незнакомцем",playFriend:"Играть с другом",shareFriends:"Поделиться с друзьями",practice:"Нет незнакомца? Тренируйся один",shareScore:"Поделиться результатом",ranking:"Рейтинг стран",points:"Очки"},
+ar:{title:"ما هي أذكى دولة؟",sub:"خمسة أسئلة ضد غريب في مكان ما في العالم، مباشرة. كل إجابة تُحسب لبلدك",next:"المباراة التالية",you:"أنت",stranger:"غريب",somewhere:"في مكان ما في العالم",playingFor:"أنت تلعب لصالح",playStranger:"العب ضد غريب",playFriend:"العب مع صديق",shareFriends:"شارك مع الأصدقاء",practice:"لا يوجد غريب؟ تدرب وحدك",shareScore:"شارك نتيجتك",ranking:"ترتيب الدول",points:"النقاط"},
+tr:{title:"En zeki ülke hangisi?",playStranger:"Bir yabancıyla oyna",playFriend:"Arkadaşınla oyna",ranking:"Ülke sıralaması",points:"Puan",you:"Sen",stranger:"Yabancı"},
+zh:{title:"哪个国家最聪明？",sub:"与世界某处的陌生人实时对战五道题。每个答案都为你的国家计分",next:"下一场比赛",you:"你",stranger:"陌生人",somewhere:"世界某处",playingFor:"你代表",playStranger:"与陌生人对战",playFriend:"与朋友对战",shareFriends:"分享给朋友",practice:"还没有陌生人？单人练习",shareScore:"分享你的分数",ranking:"国家排名",points:"分数"},
+ja:{title:"一番賢い国はどこ？",sub:"世界のどこかの見知らぬ人とライブで5問対決。すべての答えがあなたの国の得点になります",next:"次の試合",you:"あなた",stranger:"見知らぬ人",somewhere:"世界のどこか",playingFor:"あなたは代表しています",playStranger:"見知らぬ人と対戦",playFriend:"友達と対戦",shareFriends:"友達にシェア",practice:"相手がいない？一人で練習",shareScore:"スコアをシェア",ranking:"国ランキング",points:"ポイント"},
+ko:{title:"어느 나라가 가장 똑똑할까요?",playStranger:"낯선 사람과 대결",playFriend:"친구와 대결",ranking:"국가 순위",points:"점수",you:"당신",stranger:"낯선 사람"},
+id:{title:"Negara mana yang paling pintar?",playStranger:"Main lawan orang asing",playFriend:"Main dengan teman",ranking:"Peringkat negara",points:"Poin",you:"Kamu",stranger:"Orang asing"},
+th:{title:"ประเทศไหนฉลาดที่สุด?",playStranger:"เล่นกับคนแปลกหน้า",playFriend:"เล่นกับเพื่อน",ranking:"อันดับประเทศ",points:"คะแนน",you:"คุณ",stranger:"คนแปลกหน้า"},
+vi:{title:"Quốc gia nào thông minh nhất?",playStranger:"Chơi với người lạ",playFriend:"Chơi với bạn",ranking:"Xếp hạng quốc gia",points:"Điểm",you:"Bạn",stranger:"Người lạ"},
+sw:{title:"Nchi gani ni werevu zaidi?",playStranger:"Cheza na mgeni",playFriend:"Cheza na rafiki",ranking:"Nafasi za nchi",points:"Pointi",you:"Wewe",stranger:"Mgeni"}
+};
+let lang=localStorage.getItem('lang')||(navigator.language||'en').slice(0,2); if(!LANGS.some(l=>l[0]===lang))lang='en';
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=['ar','ur','fa','ps','he'].includes(lang)?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  try{regionNames=new Intl.DisplayNames([lang],{type:'region'});COUNTRY_CODES.forEach(c=>{if(c!=='US')COUNTRIES[c][0]=regionNames.of(c)||COUNTRIES[c][0]});}catch(e){}
+}
 const BANK=[
 ["Capital of Japan?",["Tokyo","Seoul","Beijing","Bangkok"],0],["7 × 8 = ?",["54","56","64","48"],1],
 ["Largest planet in our solar system?",["Mars","Earth","Jupiter","Saturn"],2],["Chemical formula of water?",["CO2","O2","NaCl","H2O"],3],
@@ -174,20 +224,28 @@ const SLOT_PREFIX="smartcountryclash-wait-", ROOM_PREFIX="smartcountryclash-room
 let myCountry=localStorage.getItem('country')||'IN'; if(!COUNTRIES[myCountry])myCountry='IN';
 let i=0,score=0,streak=0,locked=false,results=[],questions=[];
 let peer=null,conn=null,mode=null,searching=false,matchStarted=false,helloInt=null,oppCountry=null,oppScore=null,oppDone=false,myDone=false,timerInt=null,searchStart=0;
-let ranks=JSON.parse(localStorage.getItem('ranks')||'null')||[["🇨🇭 Switzerland",1537],["🇬🇧 United Kingdom",1536],["🇯🇵 Japan",1530],["🇮🇳 India",1503],["🇺🇸 USA",1498]];
+let ranks=JSON.parse(localStorage.getItem('ranks-v2-zero')||'null')||COUNTRY_CODES.map(c=>[c,0]);
 
 const $=id=>document.getElementById(id);
 const sel=$('countrySel');
 sel.innerHTML=Object.entries(COUNTRIES).map(([c,[n,f]])=>`<option value="${c}">${f} ${n}</option>`).join('');
 sel.value=myCountry;
-sel.onchange=()=>{myCountry=sel.value;localStorage.setItem('country',myCountry);drawMe();draw();};
+sel.onchange=()=>{myCountry=sel.value;localStorage.setItem('country',myCountry);const langSel=$('langSel');
+langSel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
+langSel.value=lang;
+langSel.onchange=()=>{lang=langSel.value;localStorage.setItem('lang',lang);applyLang();sel.innerHTML=Object.entries(COUNTRIES).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([c,[n,f]])=>`<option value="${c}">${f} ${n}</option>`).join('');sel.value=myCountry;drawMe();draw();};
+applyLang();
+sel.innerHTML=Object.entries(COUNTRIES).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([c,[n,f]])=>`<option value="${c}">${f} ${n}</option>`).join('');
+sel.value=myCountry;
+drawMe();draw();};
 function drawMe(){$('myFlag').textContent=COUNTRIES[myCountry][1];$('myName').textContent=COUNTRIES[myCountry][0];}
 function setStatus(html){$('status').innerHTML=html||'';}
 function draw(){
-  const max=Math.max(...ranks.map(r=>r[1]));
-  $('rank').innerHTML=ranks.map((r,x)=>
-    `<div class="row${r[0].includes(COUNTRIES[myCountry][0])?' me':''}"><span class="pos">${x+1}</span>
-     <span><span class="country">${r[0]}</span><span class="bar"><i style="width:${Math.round(r[1]/max*100)}%"></i></span></span>
+  const sorted=[...ranks].sort((a,b)=>b[1]-a[1]||COUNTRIES[a[0]][0].localeCompare(COUNTRIES[b[0]][0]));
+  const max=Math.max(1,...ranks.map(r=>r[1]));
+  $('rank').innerHTML=sorted.map((r,x)=>
+    `<div class="row${r[0]===myCountry?' me':''}"><span class="pos">${x+1}</span>
+     <span><span class="country">${COUNTRIES[r[0]][1]} ${COUNTRIES[r[0]][0]}</span><span class="bar"><i style="width:${r[1]?Math.round(r[1]/max*100):0}%"></i></span></span>
      <span class="pts">${r[1].toLocaleString('en-IN')}</span></div>`).join('');
 }
 function setPips(){
@@ -219,7 +277,7 @@ function setOpponent(code){
 function clearOpponent(){
   oppCountry=null;
   $('oppFlag').className='mystery';$('oppFlag').textContent='?';
-  $('oppName').textContent='Stranger';$('oppMeta').textContent='Somewhere in the world';
+  $('oppName').textContent=t('stranger');$('oppMeta').textContent=t('somewhere');
   $('oppScore').textContent='–';
 }
 function cleanupPeer(){
@@ -449,10 +507,9 @@ function finish(){
     $('score').textContent=`You scored ${score} of 5 for ${me}`;
     $('resultNote').textContent=`Your points were added to ${me} in the ranking below.`;
   }
-  const row=ranks.find(r=>r[0].includes(me));
-  if(row)row[1]+=score;else ranks.push([COUNTRIES[myCountry][1]+' '+me,1500+score]);
-  ranks.sort((a,b)=>b[1]-a[1]);
-  localStorage.setItem('ranks',JSON.stringify(ranks));draw();
+  const row=ranks.find(r=>r[0]===myCountry);
+  if(row)row[1]+=score;else ranks.push([myCountry,score]);
+  localStorage.setItem('ranks-v2-zero',JSON.stringify(ranks));draw();
   setTimeout(()=>{$('result').dataset.done='';},1000);
 }
 function share(){
@@ -461,6 +518,13 @@ function share(){
   else window.open('https://wa.me/?text='+encodeURIComponent(t+' '+location.origin+location.pathname));
 }
 window.addEventListener('beforeunload',()=>{try{conn&&conn.open&&conn.send({t:'left'})}catch(e){}});
+const langSel=$('langSel');
+langSel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
+langSel.value=lang;
+langSel.onchange=()=>{lang=langSel.value;localStorage.setItem('lang',lang);applyLang();sel.innerHTML=Object.entries(COUNTRIES).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([c,[n,f]])=>`<option value="${c}">${f} ${n}</option>`).join('');sel.value=myCountry;drawMe();draw();};
+applyLang();
+sel.innerHTML=Object.entries(COUNTRIES).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([c,[n,f]])=>`<option value="${c}">${f} ${n}</option>`).join('');
+sel.value=myCountry;
 drawMe();draw();
 const roomParam=new URLSearchParams(location.search).get('room');
 if(roomParam)joinRoom(roomParam.replace(/[^a-z0-9]/gi,'').slice(0,12));
