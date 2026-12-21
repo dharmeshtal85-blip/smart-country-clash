@@ -7,6 +7,7 @@
 <meta name="description" content="Five questions against a stranger. Every answer counts for your country.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 :root{
   --bg:#0b0d14; --card:#11141c; --raised:#1a1e28; --line:rgba(238,240,245,.09);
@@ -18,21 +19,16 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk"
 main{max-width:560px;margin:0 auto;padding:20px 20px 48px}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-/* top bar */
 .top{display:flex;align-items:center;justify-content:space-between;padding:4px 0 24px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.01em}
 .mark{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#141414;display:grid;place-items:center;font-weight:700;font-size:15px}
 .season{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
-
-/* headline */
 h1{font-size:40px;line-height:1.04;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
 .sub{color:var(--secondary);font-size:16px;line-height:1.5;margin:0 0 24px;max-width:44ch}
-
-/* arena — the one bright moment */
 .arena{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
 .arena-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .arena-label{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px}
 .pips{display:flex;gap:6px}
 .pip{width:22px;height:6px;border-radius:3px;background:var(--raised)}
 .pip.on{background:var(--accent)}
@@ -45,21 +41,23 @@ h1{font-size:40px;line-height:1.04;letter-spacing:-.02em;font-weight:600;margin:
 .fighter .score{font-family:"IBM Plex Mono",monospace;font-size:28px;font-weight:500;margin-top:8px;font-variant-numeric:tabular-nums}
 .vs{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--raised);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--accent)}
 .playing-for{text-align:center;color:var(--secondary);font-size:14px;margin:16px 0 0}
-.playing-for b{color:var(--text);font-weight:600}
-
-/* tactile game buttons, flat color, hard edge, no glow */
+.playing-for select{background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit;font-size:14px}
 .btn{display:block;width:100%;padding:16px;border:0;border-radius:12px;background:var(--accent);color:#141414;
   font-weight:700;font-size:17px;box-shadow:0 4px 0 var(--accent-dark);transition:transform .08s ease-out,box-shadow .08s ease-out}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-dark)}
 .btn.secondary{background:var(--raised);color:var(--text);border:1px solid var(--line);box-shadow:0 4px 0 rgba(0,0,0,.45);font-weight:600;font-size:15px;padding:14px}
-.actions{display:grid;gap:12px;margin-bottom:32px}
-
-/* game */
+.btn:disabled{opacity:.55;cursor:default}
+.actions{display:grid;gap:12px;margin-bottom:12px}
+.status{min-height:22px;text-align:center;color:var(--secondary);font-size:14px;margin:0 0 24px}
+.status a{color:var(--accent)}
+.solo-link{display:block;margin:0 auto 28px;background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline;padding:4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
 .hide{display:none}
 .prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .prog{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
 .streak{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent)}
+.timer{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--secondary);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
 h2.q{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 16px;letter-spacing:-.01em}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin:0 0 8px;border-radius:12px;
   border:1px solid var(--line);background:var(--raised);color:var(--text);font-size:16px;font-weight:500;
@@ -72,12 +70,8 @@ h2.q{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 16px;letter-spac
 .opt.wrong{background:rgba(229,72,77,.14);border-color:var(--bad)}
 .opt.wrong .key{background:var(--bad);color:#fff;border-color:var(--bad)}
 .opt:disabled{cursor:default}
-
-/* result */
 .result-score{font-size:32px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
 .result-note{color:var(--secondary);margin:0 0 16px;line-height:1.5}
-
-/* ranking */
 .rank-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .rank-head h2{font-size:18px;font-weight:600;margin:0}
 .rank-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
@@ -102,7 +96,7 @@ h2.q{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 16px;letter-spac
   </header>
 
   <h1>Which country is smartest?</h1>
-  <p class="sub">Five questions against a stranger somewhere in the world. Every answer counts for your country</p>
+  <p class="sub">Five questions against a stranger somewhere in the world, live. Every answer counts for your country</p>
 
   <section class="arena" aria-label="Match">
     <div class="arena-top">
@@ -111,36 +105,41 @@ h2.q{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 16px;letter-spac
     </div>
     <div class="versus">
       <div class="fighter">
-        <span class="flag" aria-hidden="true">🇮🇳</span>
-        <div class="name">India</div>
+        <span class="flag" id="myFlag" aria-hidden="true">🇮🇳</span>
+        <div class="name" id="myName">India</div>
         <div class="meta">You</div>
         <div class="score" id="myScore">0</div>
       </div>
       <div class="vs">VS</div>
       <div class="fighter">
-        <span class="mystery" aria-hidden="true">?</span>
-        <div class="name">Stranger</div>
-        <div class="meta">Somewhere in the world</div>
-        <div class="score">–</div>
+        <span class="mystery" id="oppFlag" aria-hidden="true">?</span>
+        <div class="name" id="oppName">Stranger</div>
+        <div class="meta" id="oppMeta">Somewhere in the world</div>
+        <div class="score" id="oppScore">–</div>
       </div>
     </div>
-    <p class="playing-for">You are playing for <b>India</b></p>
+    <p class="playing-for">You are playing for
+      <select id="countrySel" aria-label="Your country"></select>
+    </p>
   </section>
 
   <div class="actions">
-    <button class="btn" id="playBtn" onclick="start()">Play a stranger</button>
+    <button class="btn" id="playBtn" onclick="playStranger()">Play a stranger</button>
+    <button class="btn secondary" id="friendBtn" onclick="playFriend()">Play a friend</button>
     <button class="btn secondary" onclick="share()">Share with friends</button>
   </div>
+  <p class="status" id="status"></p>
+  <button class="solo-link" id="soloBtn" onclick="startSolo()">No stranger yet? Practice solo</button>
 
   <section id="game" class="card hide">
-    <div class="prog-row"><span class="prog" id="prog"></span><span class="streak" id="streak"></span></div>
+    <div class="prog-row"><span class="prog" id="prog"></span><span class="timer" id="timer"></span><span class="streak" id="streak"></span></div>
     <h2 class="q" id="q"></h2>
     <div id="opts"></div>
   </section>
 
   <section id="result" class="card hide">
     <p class="result-score" id="score"></p>
-    <p class="result-note">Your points were added to India in the ranking below</p>
+    <p class="result-note" id="resultNote"></p>
     <button class="btn" onclick="share()">Share your score</button>
   </section>
 
@@ -152,16 +151,42 @@ h2.q{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 16px;letter-spac
   <p class="foot">A game for fun, not a measure of a country. Rankings move as people play</p>
 </main>
 <script>
-const Q=[["Capital of Japan?",["Tokyo","Seoul","Beijing","Bangkok"],0],["7 × 8 = ?",["54","56","64","48"],1],
-["Largest planet?",["Mars","Earth","Jupiter","Saturn"],2],["Water formula?",["CO2","O2","NaCl","H2O"],3],
-["How many continents?",["5","6","7","8"],2]];
+const COUNTRIES={IN:["India","🇮🇳"],US:["USA","🇺🇸"],GB:["United Kingdom","🇬🇧"],CH:["Switzerland","🇨🇭"],JP:["Japan","🇯🇵"],BR:["Brazil","🇧🇷"],PK:["Pakistan","🇵🇰"],BD:["Bangladesh","🇧🇩"],NP:["Nepal","🇳🇵"],LK:["Sri Lanka","🇱🇰"],AE:["UAE","🇦🇪"],SA:["Saudi Arabia","🇸🇦"],ID:["Indonesia","🇮🇩"],PH:["Philippines","🇵🇭"],NG:["Nigeria","🇳🇬"],EG:["Egypt","🇪🇬"],TR:["Turkey","🇹🇷"],DE:["Germany","🇩🇪"],FR:["France","🇫🇷"],ES:["Spain","🇪🇸"],IT:["Italy","🇮🇹"],CA:["Canada","🇨🇦"],AU:["Australia","🇦🇺"],KR:["South Korea","🇰🇷"],CN:["China","🇨🇳"],MX:["Mexico","🇲🇽"],AR:["Argentina","🇦🇷"],ZA:["South Africa","🇿🇦"],KE:["Kenya","🇰🇪"],PL:["Poland","🇵🇱"]};
+const BANK=[
+["Capital of Japan?",["Tokyo","Seoul","Beijing","Bangkok"],0],["7 × 8 = ?",["54","56","64","48"],1],
+["Largest planet in our solar system?",["Mars","Earth","Jupiter","Saturn"],2],["Chemical formula of water?",["CO2","O2","NaCl","H2O"],3],
+["How many continents are there?",["5","6","7","8"],2],["Capital of Australia?",["Sydney","Canberra","Melbourne","Perth"],1],
+["Which ocean is the largest?",["Atlantic","Indian","Arctic","Pacific"],3],["15% of 200 is?",["20","25","30","35"],2],
+["Who painted the Mona Lisa?",["Van Gogh","Picasso","Da Vinci","Rembrandt"],2],["Fastest land animal?",["Lion","Cheetah","Horse","Gazelle"],1],
+["Capital of Canada?",["Toronto","Ottawa","Vancouver","Montreal"],1],["How many sides does a hexagon have?",["5","6","7","8"],1],
+["Which gas do plants absorb?",["Oxygen","Nitrogen","Carbon dioxide","Helium"],2],["Square root of 144?",["11","12","13","14"],1],
+["Largest desert in the world?",["Sahara","Gobi","Antarctic desert","Arabian"],2],["Capital of Brazil?",["Rio de Janeiro","São Paulo","Brasília","Salvador"],2],
+["How many minutes in 2.5 hours?",["120","140","150","160"],2],["Which organ pumps blood?",["Liver","Brain","Heart","Lung"],2],
+["First man on the Moon?",["Buzz Aldrin","Neil Armstrong","Yuri Gagarin","Michael Collins"],1],["Capital of Egypt?",["Cairo","Alexandria","Giza","Luxor"],0],
+["9 × 9 = ?",["72","81","99","90"],1],["Which is the longest river?",["Amazon","Nile","Yangtze","Mississippi"],1],
+["How many colours in a rainbow?",["6","7","8","5"],1],["Capital of Spain?",["Barcelona","Madrid","Seville","Valencia"],1],
+["Which metal is liquid at room temperature?",["Iron","Mercury","Copper","Aluminium"],1],["Boiling point of water at sea level?",["90°C","95°C","100°C","110°C"],2],
+["How many players in a football team on the field?",["9","10","11","12"],2],["Capital of South Korea?",["Busan","Seoul","Incheon","Daegu"],1],
+["Which instrument measures temperature?",["Barometer","Thermometer","Altimeter","Hygrometer"],1],["Largest mammal in the world?",["Elephant","Blue whale","Giraffe","Hippo"],1]];
 const LETTERS=["A","B","C","D"];
-let i=0,score=0,streak=0,locked=false;
+const PEER_OPTS=window.SCC_PEER_OPTS||{debug:0};
+const SLOT_PREFIX="smartcountryclash-wait-", ROOM_PREFIX="smartcountryclash-room-";
+let myCountry=localStorage.getItem('country')||'IN'; if(!COUNTRIES[myCountry])myCountry='IN';
+let i=0,score=0,streak=0,locked=false,results=[],questions=[];
+let peer=null,conn=null,mode=null,searching=false,matchStarted=false,helloInt=null,oppCountry=null,oppScore=null,oppDone=false,myDone=false,timerInt=null,searchStart=0;
 let ranks=JSON.parse(localStorage.getItem('ranks')||'null')||[["🇨🇭 Switzerland",1537],["🇬🇧 United Kingdom",1536],["🇯🇵 Japan",1530],["🇮🇳 India",1503],["🇺🇸 USA",1498]];
+
+const $=id=>document.getElementById(id);
+const sel=$('countrySel');
+sel.innerHTML=Object.entries(COUNTRIES).map(([c,[n,f]])=>`<option value="${c}">${f} ${n}</option>`).join('');
+sel.value=myCountry;
+sel.onchange=()=>{myCountry=sel.value;localStorage.setItem('country',myCountry);drawMe();draw();};
+function drawMe(){$('myFlag').textContent=COUNTRIES[myCountry][1];$('myName').textContent=COUNTRIES[myCountry][0];}
+function setStatus(html){$('status').innerHTML=html||'';}
 function draw(){
   const max=Math.max(...ranks.map(r=>r[1]));
-  document.getElementById('rank').innerHTML=ranks.map((r,x)=>
-    `<div class="row${r[0].includes('India')?' me':''}"><span class="pos">${x+1}</span>
+  $('rank').innerHTML=ranks.map((r,x)=>
+    `<div class="row${r[0].includes(COUNTRIES[myCountry][0])?' me':''}"><span class="pos">${x+1}</span>
      <span><span class="country">${r[0]}</span><span class="bar"><i style="width:${Math.round(r[1]/max*100)}%"></i></span></span>
      <span class="pts">${r[1].toLocaleString('en-IN')}</span></div>`).join('');
 }
@@ -170,53 +195,275 @@ function setPips(){
     p.className='pip'+(x<i?(results[x]?' good':' bad'):'');
   });
 }
-let results=[];
-function start(){
-  i=0;score=0;streak=0;results=[];
-  document.getElementById('myScore').textContent='0';
-  document.getElementById('arenaLabel').textContent='Match in play';
-  document.getElementById('result').classList.add('hide');
-  document.getElementById('game').classList.remove('hide');
-  document.getElementById('playBtn').textContent='Restart match';
-  setPips();show();
-  document.getElementById('game').scrollIntoView({behavior:'smooth',block:'nearest'});
+function pickQuestions(){
+  const pool=[...BANK].sort(()=>Math.random()-.5).slice(0,5);
+  return pool.map(([q,opts,ans])=>{
+    const order=opts.map((o,x)=>[o,x===ans]).sort(()=>Math.random()-.5);
+    return {q,opts:order.map(o=>o[0]),ans:order.findIndex(o=>o[1])};
+  });
+}
+function resetMatch(){
+  matchStarted=false;clearInterval(helloInt);
+  i=0;score=0;streak=0;results=[];oppScore=null;oppDone=false;myDone=false;
+  $('myScore').textContent='0';$('oppScore').textContent='–';
+  $('result').classList.add('hide');setPips();
+}
+function setOpponent(code){
+  oppCountry=COUNTRIES[code]?code:null;
+  if(oppCountry){
+    const [n,f]=COUNTRIES[oppCountry];
+    $('oppFlag').className='flag';$('oppFlag').textContent=f;
+    $('oppName').textContent=n;$('oppMeta').textContent='Live opponent';
+  }
+}
+function clearOpponent(){
+  oppCountry=null;
+  $('oppFlag').className='mystery';$('oppFlag').textContent='?';
+  $('oppName').textContent='Stranger';$('oppMeta').textContent='Somewhere in the world';
+  $('oppScore').textContent='–';
+}
+function cleanupPeer(){
+  try{conn&&conn.close()}catch(e){}
+  try{peer&&peer.destroy()}catch(e){}
+  conn=null;peer=null;
+}
+/* ---------- live matchmaking (free PeerJS broker, browser-to-browser) ---------- */
+function waitEvent(emitter,event,timeout){
+  return new Promise(res=>{
+    const t=setTimeout(()=>res(null),timeout);
+    emitter.once(event,v=>{clearTimeout(t);res(v||true);});
+  });
+}
+function raceOpen(emitter,timeout){
+  return new Promise(res=>{
+    const t=setTimeout(()=>res(null),timeout);
+    emitter.once('open',()=>{clearTimeout(t);res('open');});
+    emitter.once('error',e=>{clearTimeout(t);res({err:e});});
+  });
+}
+async function playStranger(){
+  if(searching){cancelSearch();return;}
+  if(typeof Peer==='undefined'){setStatus('Live match could not load. Check your internet and try again, or practice solo.');return;}
+  cleanupPeer();clearOpponent();resetMatch();
+  searching=true;mode='live';searchStart=Date.now();
+  $('playBtn').textContent='Cancel search';
+  $('arenaLabel').textContent='Finding a stranger';
+  setStatus('Looking for a stranger… keep this page open.');
+  for(let slot=1;slot<=60&&searching;slot++){
+    const r=await trySlot(slot);
+    if(r==='matched')return;
+    if(!searching)return;
+  }
+  if(searching){setStatus('All match rooms are busy right now. Try again in a minute, or practice solo.');endSearch();}
+}
+async function trySlot(slot){
+  const slotId=SLOT_PREFIX+slot;
+  // Try to claim the slot: if free, we wait here as host.
+  peer=new Peer(slotId,PEER_OPTS);
+  const opened=await raceOpen(peer,6000);
+  if(!searching){cleanupPeer();return 'cancelled';}
+  if(opened&&!opened.err){
+    // Host: wait for a guest to connect.
+    setStatus('Waiting for a stranger to join… share the page so someone comes.');
+    const c=await waitEvent(peer,'connection',45000);
+    if(!searching){cleanupPeer();return 'cancelled';}
+    if(!c){cleanupPeer();return 'retry';}
+    conn=c;
+    const ok=await waitEvent(conn,'open',20000);
+    if(!ok){cleanupPeer();return 'retry';}
+    wireConn(true);
+    return 'matched';
+  }
+  // Slot taken: someone is waiting there. Join them as guest.
+  cleanupPeer();
+  peer=new Peer(PEER_OPTS);
+  const myOpen=await waitEvent(peer,'open',6000);
+  if(!myOpen||!searching){cleanupPeer();return searching?'retry':'cancelled';}
+  conn=peer.connect(slotId,{reliable:true});
+  const ok=await raceOpen(conn,20000);
+  if(ok!=='open'){cleanupPeer();return searching?'retry':'cancelled';}
+  wireConn(false);
+  conn.send({t:'hello',country:myCountry});
+  return 'matched';
+}
+function wireConn(isHost){
+  searching=false;
+  $('playBtn').textContent='Play a stranger';
+  conn.on('data',msg=>{
+    if(!msg||typeof msg!=='object')return;
+    if(msg.t==='hello'&&isHost&&!matchStarted){
+      setOpponent(msg.country);
+      questions=pickQuestions();
+      conn.send({t:'start',country:myCountry,questions});
+      beginMatch();
+    }else if(msg.t==='start'&&!isHost){
+      setOpponent(msg.country);
+      questions=Array.isArray(msg.questions)?msg.questions.slice(0,5):pickQuestions();
+      beginMatch();
+    }else if(msg.t==='progress'){
+      oppScore=msg.score;$('oppScore').textContent=oppScore;
+      if(myDone)finish();
+    }else if(msg.t==='done'){
+      oppScore=msg.score;oppDone=true;$('oppScore').textContent=oppScore;
+      if(myDone)finish();
+    }else if(msg.t==='left'){
+      if(!myDone)setStatus('Your opponent left the match. Your score still counts for '+COUNTRIES[myCountry][0]+'.');
+      oppDone=true;if(myDone)finish();
+    }
+  });
+  if(!isHost){
+    const sayHello=()=>{try{conn.open&&conn.send({t:'hello',country:myCountry})}catch(e){}};
+    sayHello();
+    helloInt=setInterval(()=>{if(matchStarted)clearInterval(helloInt);else sayHello();},1000);
+  }else{
+    setTimeout(()=>{
+      if(!matchStarted&&conn&&conn.open){
+        questions=pickQuestions();
+        conn.send({t:'start',country:myCountry,questions});
+        beginMatch();
+      }
+    },2500);
+  }
+  conn.on('close',()=>{
+    if(mode==='live'&&!myDone&&i>0){oppDone=true;setStatus('Opponent disconnected. Finish your questions — your score counts.');}
+  });
+  setStatus('<span class="live-dot"></span>Connected. Match starting…');
+}
+function cancelSearch(){
+  searching=false;cleanupPeer();endSearch();
+  setStatus('Search cancelled.');
+}
+function endSearch(){
+  searching=false;$('playBtn').textContent='Play a stranger';
+  $('arenaLabel').textContent='Next match';
+}
+/* ---------- friend room ---------- */
+async function playFriend(){
+  if(typeof Peer==='undefined'){setStatus('Live match could not load. Check your internet and try again.');return;}
+  cleanupPeer();clearOpponent();resetMatch();mode='live';
+  const code=Math.random().toString(36).slice(2,8);
+  peer=new Peer(ROOM_PREFIX+code,PEER_OPTS);
+  $('arenaLabel').textContent='Friend match';
+  setStatus('Creating your room…');
+  const opened=await raceOpen(peer,6000);
+  if(!opened||opened.err){setStatus('Room could not be created. Try again.');cleanupPeer();return;}
+  const link=location.origin+location.pathname+'?room='+code;
+  setStatus('Send this link to your friend: <a href="'+link+'">'+link+'</a>');
+  if(navigator.share)navigator.share({title:'Smart Country Clash',text:'Play me live — 5 questions, your country vs mine.',url:link}).catch(()=>{});
+  const c=await waitEvent(peer,'connection',300000);
+  if(!c){setStatus('No friend joined. Create a new room when ready.');cleanupPeer();return;}
+  conn=c;
+  const ok=await waitEvent(conn,'open',20000);
+  if(!ok){setStatus('Friend connection failed. Try a new room.');cleanupPeer();return;}
+  wireConn(true);
+}
+async function joinRoom(code){
+  if(typeof Peer==='undefined')return;
+  mode='live';resetMatch();
+  $('arenaLabel').textContent='Friend match';
+  setStatus('Joining your friend…');
+  peer=new Peer(PEER_OPTS);
+  const opened=await waitEvent(peer,'open',6000);
+  if(!opened){setStatus('Could not connect. Check your internet and reload.');return;}
+  conn=peer.connect(ROOM_PREFIX+code,{reliable:true});
+  const ok=await raceOpen(conn,20000);
+  if(ok!=='open'){setStatus('Room not found — it may have expired. Ask your friend for a new link.');cleanupPeer();return;}
+  wireConn(false);
+  conn.send({t:'hello',country:myCountry});
+}
+/* ---------- game ---------- */
+function startSolo(){
+  if(searching)cancelSearch();
+  cleanupPeer();clearOpponent();resetMatch();
+  mode='solo';questions=pickQuestions();
+  $('oppName').textContent='Practice';$('oppMeta').textContent='Solo round';
+  beginMatch();
+}
+function beginMatch(){
+  if(matchStarted)return;matchStarted=true;clearInterval(helloInt);
+  $('arenaLabel').innerHTML=(mode==='live'?'<span class="live-dot"></span>':'')+'Match in play';
+  $('game').classList.remove('hide');
+  setStatus('');
+  show();
+  $('game').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function show(){
-  if(i>=Q.length)return finish();
+  if(i>=questions.length)return finishMine();
   locked=false;
-  document.getElementById('prog').textContent=`Question ${i+1} of 5`;
-  document.getElementById('streak').textContent=streak>1?`Streak ×${streak}`:'';
-  document.getElementById('q').textContent=Q[i][0];
-  document.getElementById('opts').innerHTML=Q[i][1].map((o,x)=>
+  $('prog').textContent=`Question ${i+1} of 5`;
+  $('streak').textContent=streak>1?`Streak ×${streak}`:'';
+  $('q').textContent=questions[i].q;
+  $('opts').innerHTML=questions[i].opts.map((o,x)=>
     `<button class="opt" onclick="ans(${x},this)"><span class="key">${LETTERS[x]}</span>${o}</button>`).join('');
+  let left=15;$('timer').textContent=left+'s';$('timer').className='timer';
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    left--;$('timer').textContent=Math.max(left,0)+'s';
+    if(left<=5)$('timer').className='timer low';
+    if(left<=0){clearInterval(timerInt);ans(-1,null);}
+  },1000);
 }
 function ans(x,btn){
-  if(locked)return; locked=true;
-  const right=x===Q[i][2];
+  if(locked)return;locked=true;clearInterval(timerInt);
+  const right=x===questions[i].ans;
   results[i]=right;
   if(right){score++;streak++}else streak=0;
-  document.getElementById('myScore').textContent=score;
+  $('myScore').textContent=score;
   const opts=document.querySelectorAll('#opts .opt');
   opts.forEach(o=>o.disabled=true);
-  opts[Q[i][2]].classList.add('correct');
-  if(!right)btn.classList.add('wrong');
-  i++; setPips();
-  setTimeout(show,700);
+  opts[questions[i].ans].classList.add('correct');
+  if(!right&&btn)btn.classList.add('wrong');
+  i++;setPips();
+  if(mode==='live'&&conn&&conn.open)conn.send({t:'progress',q:i,score});
+  setTimeout(show,800);
+}
+function finishMine(){
+  myDone=true;
+  $('game').classList.add('hide');
+  if(mode==='live'&&conn&&conn.open)conn.send({t:'done',score});
+  if(mode==='live'&&!oppDone){
+    $('result').classList.remove('hide');
+    $('score').textContent=`You scored ${score} of 5`;
+    $('resultNote').textContent='Waiting for your opponent to finish…';
+    $('arenaLabel').textContent='Match finishing';
+    // If opponent never finishes, settle after 30s.
+    setTimeout(()=>{if(myDone&&!oppDone){oppDone=true;finish();}},30000);
+    return;
+  }
+  finish();
 }
 function finish(){
-  document.getElementById('game').classList.add('hide');
-  document.getElementById('result').classList.remove('hide');
-  document.getElementById('arenaLabel').textContent='Match finished';
-  document.getElementById('playBtn').textContent='Play again';
-  document.getElementById('score').textContent=`You scored ${score} of 5 for India`;
-  ranks[3][1]+=score;localStorage.setItem('ranks',JSON.stringify(ranks));draw();
+  if($('result').dataset.done==='1')return;
+  $('result').dataset.done='1';
+  $('game').classList.add('hide');
+  $('result').classList.remove('hide');
+  $('arenaLabel').textContent='Match finished';
+  const me=COUNTRIES[myCountry][0];
+  if(mode==='live'&&oppCountry){
+    const opp=COUNTRIES[oppCountry][0];
+    const os=oppScore===null?0:oppScore;
+    $('oppScore').textContent=os;
+    $('score').textContent=score>os?`You win ${score}–${os}`:score<os?`You lose ${score}–${os}`:`Draw ${score}–${os}`;
+    $('resultNote').textContent=`${me} ${score} · ${opp} ${os}. Your points were added to ${me} in the ranking below. Play again to find a new stranger.`;
+  }else{
+    $('score').textContent=`You scored ${score} of 5 for ${me}`;
+    $('resultNote').textContent=`Your points were added to ${me} in the ranking below.`;
+  }
+  const row=ranks.find(r=>r[0].includes(me));
+  if(row)row[1]+=score;else ranks.push([COUNTRIES[myCountry][1]+' '+me,1500+score]);
+  ranks.sort((a,b)=>b[1]-a[1]);
+  localStorage.setItem('ranks',JSON.stringify(ranks));draw();
+  setTimeout(()=>{$('result').dataset.done='';},1000);
 }
 function share(){
-  const t=`I scored ${score} of 5 for India on Smart Country Clash. Which country is smartest?`;
-  if(navigator.share)navigator.share({title:'Smart Country Clash',text:t,url:location.href});
-  else window.open('https://wa.me/?text='+encodeURIComponent(t+' '+location.href));
+  const t=`I scored ${score} of 5 for ${COUNTRIES[myCountry][0]} on Smart Country Clash. Which country is smartest?`;
+  if(navigator.share)navigator.share({title:'Smart Country Clash',text:t,url:location.origin+location.pathname});
+  else window.open('https://wa.me/?text='+encodeURIComponent(t+' '+location.origin+location.pathname));
 }
-draw();
+window.addEventListener('beforeunload',()=>{try{conn&&conn.open&&conn.send({t:'left'})}catch(e){}});
+drawMe();draw();
+const roomParam=new URLSearchParams(location.search).get('room');
+if(roomParam)joinRoom(roomParam.replace(/[^a-z0-9]/gi,'').slice(0,12));
 </script>
 </body>
 </html>
