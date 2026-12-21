@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Country Clash — Which country is smartest?</title>
+<meta name="description" content="Five questions against a stranger. Every answer counts for your country.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d14; --card:#11141c; --raised:#1a1e28; --line:rgba(238,240,245,.09);
+  --text:#eef0f5; --secondary:#a3a9b8; --muted:#7a8296;
+  --accent:#f5c518; --accent-dark:#8a6d00; --good:#4cc38a; --bad:#e5484d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:20px 20px 48px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:4px 0 24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#141414;display:grid;place-items:center;font-weight:700;font-size:15px}
+.season{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+
+/* headline */
+h1{font-size:40px;line-height:1.04;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
+.sub{color:var(--secondary);font-size:16px;line-height:1.5;margin:0 0 24px;max-width:44ch}
+
+/* arena — the one bright moment */
+.arena{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.arena-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.arena-label{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.pips{display:flex;gap:6px}
+.pip{width:22px;height:6px;border-radius:3px;background:var(--raised)}
+.pip.on{background:var(--accent)}
+.pip.good{background:var(--good)} .pip.bad{background:var(--bad)}
+.versus{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center}
+.fighter .flag{font-size:52px;line-height:1;display:block}
+.mystery{width:52px;height:52px;margin:0 auto;border-radius:50%;background:var(--raised);border:1px dashed rgba(238,240,245,.3);display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--muted)}
+.fighter .name{font-weight:600;font-size:17px;margin-top:8px}
+.fighter .meta{color:var(--muted);font-size:13px;margin-top:2px}
+.fighter .score{font-family:"IBM Plex Mono",monospace;font-size:28px;font-weight:500;margin-top:8px;font-variant-numeric:tabular-nums}
+.vs{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--raised);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--accent)}
+.playing-for{text-align:center;color:var(--secondary);font-size:14px;margin:16px 0 0}
+.playing-for b{color:var(--text);font-weight:600}
+
+/* tactile game buttons, flat color, hard edge, no glow */
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:12px;background:var(--accent);color:#141414;
+  font-weight:700;font-size:17px;box-shadow:0 4px 0 var(--accent-dark);transition:transform .08s ease-out,box-shadow .08s ease-out}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-dark)}
+.btn.secondary{background:var(--raised);color:var(--text);border:1px solid var(--line);box-shadow:0 4px 0 rgba(0,0,0,.45);font-weight:600;font-size:15px;padding:14px}
+.actions{display:grid;gap:12px;margin-bottom:32px}
+
+/* game */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.hide{display:none}
+.prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.prog{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.streak{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent)}
+h2.q{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 16px;letter-spacing:-.01em}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin:0 0 8px;border-radius:12px;
+  border:1px solid var(--line);background:var(--raised);color:var(--text);font-size:16px;font-weight:500;
+  transition:background .12s ease-out,border-color .12s ease-out}
+.opt:hover{border-color:rgba(238,240,245,.28)}
+.key{flex:none;width:26px;height:26px;border-radius:7px;background:var(--bg);border:1px solid var(--line);
+  display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--secondary)}
+.opt.correct{background:rgba(76,195,138,.16);border-color:var(--good)}
+.opt.correct .key{background:var(--good);color:#0b0d14;border-color:var(--good)}
+.opt.wrong{background:rgba(229,72,77,.14);border-color:var(--bad)}
+.opt.wrong .key{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+
+/* result */
+.result-score{font-size:32px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
+.result-note{color:var(--secondary);margin:0 0 16px;line-height:1.5}
+
+/* ranking */
+.rank-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.rank-head h2{font-size:18px;font-weight:600;margin:0}
+.rank-head span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+.row{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.pos{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.country{font-weight:500;font-size:15px}
+.bar{height:4px;border-radius:2px;background:var(--raised);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#3a4152;border-radius:2px}
+.row.me .bar i{background:var(--accent)}
+.row.me .country{color:var(--accent)}
+.pts{font-family:"IBM Plex Mono",monospace;font-size:14px;font-variant-numeric:tabular-nums}
+.foot{color:var(--muted);font-size:13px;line-height:1.5;margin-top:24px}
+@media (max-width:420px){h1{font-size:34px}.fighter .flag{font-size:44px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="logo"><span class="mark">S</span>Smart Country Clash</div>
+    <div class="season">Season · Dec</div>
+  </header>
+
+  <h1>Which country is smartest?</h1>
+  <p class="sub">Five questions against a stranger somewhere in the world. Every answer counts for your country</p>
+
+  <section class="arena" aria-label="Match">
+    <div class="arena-top">
+      <span class="arena-label" id="arenaLabel">Next match</span>
+      <span class="pips" id="pips"><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>
+    </div>
+    <div class="versus">
+      <div class="fighter">
+        <span class="flag" aria-hidden="true">🇮🇳</span>
+        <div class="name">India</div>
+        <div class="meta">You</div>
+        <div class="score" id="myScore">0</div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="fighter">
+        <span class="mystery" aria-hidden="true">?</span>
+        <div class="name">Stranger</div>
+        <div class="meta">Somewhere in the world</div>
+        <div class="score">–</div>
+      </div>
+    </div>
+    <p class="playing-for">You are playing for <b>India</b></p>
+  </section>
+
+  <div class="actions">
+    <button class="btn" id="playBtn" onclick="start()">Play a stranger</button>
+    <button class="btn secondary" onclick="share()">Share with friends</button>
+  </div>
+
+  <section id="game" class="card hide">
+    <div class="prog-row"><span class="prog" id="prog"></span><span class="streak" id="streak"></span></div>
+    <h2 class="q" id="q"></h2>
+    <div id="opts"></div>
+  </section>
+
+  <section id="result" class="card hide">
+    <p class="result-score" id="score"></p>
+    <p class="result-note">Your points were added to India in the ranking below</p>
+    <button class="btn" onclick="share()">Share your score</button>
+  </section>
+
+  <section class="card">
+    <div class="rank-head"><h2>Country ranking</h2><span>Points</span></div>
+    <div id="rank"></div>
+  </section>
+
+  <p class="foot">A game for fun, not a measure of a country. Rankings move as people play</p>
+</main>
+<script>
+const Q=[["Capital of Japan?",["Tokyo","Seoul","Beijing","Bangkok"],0],["7 × 8 = ?",["54","56","64","48"],1],
+["Largest planet?",["Mars","Earth","Jupiter","Saturn"],2],["Water formula?",["CO2","O2","NaCl","H2O"],3],
+["How many continents?",["5","6","7","8"],2]];
+const LETTERS=["A","B","C","D"];
+let i=0,score=0,streak=0,locked=false;
+let ranks=JSON.parse(localStorage.getItem('ranks')||'null')||[["🇨🇭 Switzerland",1537],["🇬🇧 United Kingdom",1536],["🇯🇵 Japan",1530],["🇮🇳 India",1503],["🇺🇸 USA",1498]];
+function draw(){
+  const max=Math.max(...ranks.map(r=>r[1]));
+  document.getElementById('rank').innerHTML=ranks.map((r,x)=>
+    `<div class="row${r[0].includes('India')?' me':''}"><span class="pos">${x+1}</span>
+     <span><span class="country">${r[0]}</span><span class="bar"><i style="width:${Math.round(r[1]/max*100)}%"></i></span></span>
+     <span class="pts">${r[1].toLocaleString('en-IN')}</span></div>`).join('');
+}
+function setPips(){
+  document.querySelectorAll('#pips .pip').forEach((p,x)=>{
+    p.className='pip'+(x<i?(results[x]?' good':' bad'):'');
+  });
+}
+let results=[];
+function start(){
+  i=0;score=0;streak=0;results=[];
+  document.getElementById('myScore').textContent='0';
+  document.getElementById('arenaLabel').textContent='Match in play';
+  document.getElementById('result').classList.add('hide');
+  document.getElementById('game').classList.remove('hide');
+  document.getElementById('playBtn').textContent='Restart match';
+  setPips();show();
+  document.getElementById('game').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function show(){
+  if(i>=Q.length)return finish();
+  locked=false;
+  document.getElementById('prog').textContent=`Question ${i+1} of 5`;
+  document.getElementById('streak').textContent=streak>1?`Streak ×${streak}`:'';
+  document.getElementById('q').textContent=Q[i][0];
+  document.getElementById('opts').innerHTML=Q[i][1].map((o,x)=>
+    `<button class="opt" onclick="ans(${x},this)"><span class="key">${LETTERS[x]}</span>${o}</button>`).join('');
+}
+function ans(x,btn){
+  if(locked)return; locked=true;
+  const right=x===Q[i][2];
+  results[i]=right;
+  if(right){score++;streak++}else streak=0;
+  document.getElementById('myScore').textContent=score;
+  const opts=document.querySelectorAll('#opts .opt');
+  opts.forEach(o=>o.disabled=true);
+  opts[Q[i][2]].classList.add('correct');
+  if(!right)btn.classList.add('wrong');
+  i++; setPips();
+  setTimeout(show,700);
+}
+function finish(){
+  document.getElementById('game').classList.add('hide');
+  document.getElementById('result').classList.remove('hide');
+  document.getElementById('arenaLabel').textContent='Match finished';
+  document.getElementById('playBtn').textContent='Play again';
+  document.getElementById('score').textContent=`You scored ${score} of 5 for India`;
+  ranks[3][1]+=score;localStorage.setItem('ranks',JSON.stringify(ranks));draw();
+}
+function share(){
+  const t=`I scored ${score} of 5 for India on Smart Country Clash. Which country is smartest?`;
+  if(navigator.share)navigator.share({title:'Smart Country Clash',text:t,url:location.href});
+  else window.open('https://wa.me/?text='+encodeURIComponent(t+' '+location.href));
+}
+draw();
+</script>
+</body>
+</html>
